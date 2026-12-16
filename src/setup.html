@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Celebra · Activar Google</title>
+<style>body{background:#fcf9f4;color:#36232a;font:17px/1.6 Arial,sans-serif;max-width:760px;margin:6vh auto;padding:0 6vw 10vh}h1,h2{font:normal 42px/1.15 Georgia;color:#801831}h2{font-size:27px;margin-bottom:8px}a{color:#801831}textarea{width:100%;padding:12px;box-sizing:border-box;font:inherit;border:1px solid #d5beb4;border-radius:10px}button{border:none;background:#801831;color:white;border-radius:9px;font:inherit;padding:12px 19px;margin:10px 0;cursor:pointer}#res{font-weight:bold}small{display:block;color:#736263}li{margin:12px 0}</style>
+<div style="color:#801831;font:italic 32px Georgia">✺ Celebra</div><h1>Activa tu app con Google</h1>
+<p>Hazlo una sola vez desde un ordenador con tu cuenta personal. Solo las cuentas que incluyas podrán entrar. Cada una tendrá su propio historial.</p>
+<h2>1. Escribe los correos autorizados</h2>
+<p>Incluye el tuyo. Sepáralos con comas o escribe uno por línea.</p>
+<textarea id="mail" rows="3" placeholder="Tu correo de Google"></textarea>
+<small>Los correos se incorporan al código en tu dispositivo. Esta página no los envía.</small>
+<button onclick="generate()">Copiar código para Google</button>
+<div id="res" role="status"></div><textarea hidden id="out" readonly rows="4"></textarea>
+<h2>2. Crea tu proyecto</h2>
+<ol><li>Abre <a target="_blank" rel="noopener" href="https://script.google.com/home">Google Apps Script</a> con tu cuenta personal. Pulsa <b>Nuevo proyecto</b> y llámalo Celebra.</li>
+<li>En <b>Código.gs</b> borra el contenido de ejemplo. Pega todo el código que acabas de copiar y guarda. La parte final contiene la app completa codificada.</li></ol>
+<h2>3. Publica el enlace de acceso</h2>
+<ol><li>Pulsa <b>Implementar → Nueva implementación</b>. Pulsa el engranaje y elige <b>Aplicación web</b>.</li>
+<li>En <b>Ejecutar como</b> elige <b>Usuario que accede a la aplicación web</b>. En <b>Quién tiene acceso</b>, selecciona <b>Cualquier usuario con una cuenta de Google</b>. La app también comprueba tu lista de correos en cada lectura y guardado.</li>
+<li>Pulsa <b>Implementar</b>. La consulta de precios requiere conexión a catálogos externos. Revisa los permisos y abre la URL que termina en <b>/exec</b> con tu cuenta autorizada. Prueba creando una actividad y vuelve a abrir el enlace después de que muestre «Guardado en Google».</li></ol>
+<h2>4. Recupera tus datos y comparte</h2>
+<p>En tu planificador privado pulsa <b>Guardar copia</b>. En la app de Google pulsa <b>Importar copia</b> y elige el archivo JSON. Importa una sola vez para evitar duplicados.</p>
+<p>Comparte solo el enlace <b>/exec</b> con las personas autorizadas. Para modificar la lista, vuelve aquí, escribe todos los correos que deben conservar el acceso y vuelve a copiar el código. Sustituye el anterior en el mismo proyecto y guarda. Pulsa <b>Implementar → Gestionar implementaciones → Editar → Nueva versión → Implementar</b>. Se conserva el enlace.</p>
+<script>
+async function generate(){
+ const emails=[...new Set(document.querySelector('#mail').value.trim().toLowerCase().split(/[\s,;]+/))],out=document.querySelector('#out'),r=document.querySelector('#res')
+ out.hidden=true
+ if(emails.some(m=>!/^\S+@[^@\s]+\.[a-z]{2,}$/.test(m))){r.textContent='Revisa los correos e incluye el tuyo.';return}
+ out.value=decodeURIComponent(escape(atob('SCRIPT64'))).replace(/const PERMITIDOS = .*?;/,()=> 'const PERMITIDOS = '+JSON.stringify(emails)+';')
+ try{await navigator.clipboard.writeText(out.value);r.textContent='Código copiado. Continúa con el paso 2.'}
+ catch{out.hidden=false;out.select();r.textContent='Pulsa Ctrl+C o ⌘C para copiar todo el código seleccionado.'}
+}
+</script></html>

@@ -1,0 +1,8 @@
+.vercel/
+.env*
+node_modules/
+.DS_Store
+public/index.html
+public/Activar-Google.html
+Celebra-historial*.json
+Actividad*.json

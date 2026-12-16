@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 230" fill="none" stroke="#861e35" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><path d="M1 0V3" stroke-width=".8"/></pattern>
+<g id="glass">
+<path d="M-23 0Q-22 95 -5 102Q-1 104 -2 117L-3 171Q-4 181 -28 184Q-33 185 -27 188Q0 193 28 188Q32 186 28 184Q4 181 3 171L2 117Q1 104 5 102Q22 95 23 0" fill="#fffbf3" stroke-width="2"/>
+<ellipse rx="23" ry="3.1"/><path d="M-21 32Q-1 27 21 32Q1 37 -21 32M-18 8Q-15 80 -5 94M19 11L17 26M0 114V172M-23 185Q0 189 24 185"/>
+<path fill="url(#h)" d="M19 34Q14 90 3 97Q9 71 10 35ZM-19 34L-13 34Q-10 89 -4 96Q-16 82 -19 34M0 175L19 185H-15Z"/>
+<path d="M-10 85Q1 94 11 82Q6 100 0 101Q-7 99 -10 85" fill="#861e35"/>
+<g stroke-width="1"><circle cx="-5" cy="45" r="2"/><circle cx="4" cy="56" r="2.4"/><circle cx="-2" cy="69" r="1.6"/><circle cx="-7" cy="59" r="1.3"/><circle cx="5" cy="39" r="1.3"/><circle cx="1" cy="79" r="1"/><circle cx="6" cy="19" r="1.8"/><circle cx="-6" cy="25" r="1"/></g>
+</g>
+<path id="star" d="M0 -13Q1 -1 9 0Q1 1 0 13Q-1 1 -9 0Q-1 -1 0 -13" fill="#861e35"/>
+<g id="burst"><path id="r" d="M0 -14V-44M5 -17L8 -29M10 -17L21 -37M16 -16L25 -25M14 -8L32 -18M19 -5L40 -11"/><use xlink:href="#r" transform="rotate(90)"/><use xlink:href="#r" transform="rotate(180)"/><use xlink:href="#r" transform="rotate(270)"/><use xlink:href="#star" transform="scale(.6)"/></g>
+</defs>
+<g stroke="#c38b44" stroke-width="1.3"><use xlink:href="#burst" transform="translate(113 78) scale(.85)"/><use xlink:href="#burst" transform="translate(422 111) scale(1.13)"/><path d="M248 35L235 14M257 29L258 4M267 34L282 12M275 41L288 33M239 42L223 32" stroke-width="2"/></g>
+<use xlink:href="#glass" transform="translate(232 65) rotate(28) scale(.91)"/><use xlink:href="#glass" transform="translate(284 53) rotate(-26) scale(.96)"/>
+<path d="M28 140C54 127 119 188 135 151C144 127 98 125 116 156S196 173 190 139Q187 129 179 143C170 170 236 191 265 154C296 114 353 110 341 139C334 159 323 170 354 181S463 186 493 146" stroke-width="3"/>
+<path d="M23 145Q42 132 78 153M118 165Q131 174 148 174M209 178Q240 184 265 159M345 183Q418 212 490 157"/>
+<use xlink:href="#star" x="48" y="98"/><use xlink:href="#star" x="163" y="44"/><use xlink:href="#star" x="367" y="48"/><use xlink:href="#star" x="241" y="127"/><use xlink:href="#star" x="481" y="76"/><use xlink:href="#star" x="93" y="191"/><use xlink:href="#star" x="435" y="207"/>
+<path stroke-width="3" d="M62 50l5 4M142 113l5 -7M314 28l5 -7M378 160l5 -7M187 21l-4 6M463 34l-7 5M284 194l-4 -6M62 179l4 4M504 119l-5 -3M391 69l4 -6M202 202l-4 5"/>
+</svg>

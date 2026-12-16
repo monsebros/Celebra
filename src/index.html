@@ -1,0 +1,12 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Celebra · Mis actividades</title><meta name="theme-color" content="#801831"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon192.png">
+<style>/*STYLE*/</style></head>
+<body><main>
+<div id="bar"><button onclick="home()" class="brand"><span>✺</span> Celebra</button><button onclick="home()">Mis actividades</button><button onclick="home(true)">Historial</button><button id="get" onclick="installApp()">Descargar app</button><button id="user" onclick="account()">Acceso con Google</button></div>
+<div id="start"></div>
+<div id="event" hidden><header><section><div class="date"></div><h1></h1><div class="actions"><div id="guests"></div><button class="outline" onclick="shareMenu()" id="share"></button><button class="outline" onclick="eventEditor(true)">Editar</button></div></section><img src="ART" alt=""><canvas id="hero"></canvas></header>
+<div id="stats"></div><nav></nav><div id="content"></div></div>
+<footer><span id="saved"></span><button onclick="backup()">Guardar copia</button><button onclick="document.querySelector('#file').click()">Importar copia</button><input id="file" type="file" accept=".json" hidden></footer>
+</main><dialog><form></form></dialog><div id="toast" role="status"></div>
+<script id="data">/*DATA*/</script>
+<script id="logic">/*APP*/</script>
+<script>boot()</script></body></html>
